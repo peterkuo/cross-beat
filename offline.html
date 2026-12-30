@@ -5,102 +5,402 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="cross-beat — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Cross Beat — a minimalist retro lane-crossing reflex game with traffic, floating rafts, combo streaks, and daily seeds.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="cross-beat">
-  <meta property="og:description" content="cross-beat — a simple offline counter for phones, tablets and desktops.">
-  <title>cross-beat</title>
+  <meta property="og:title" content="Cross Beat">
+  <meta property="og:description" content="Hop step-by-step across traffic lanes and drifting river rafts. Chain rapid hops for ×5 combo. GEO & LCD themes, offline-ready.">
+  <title>Cross Beat</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --field-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --field-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 5px 10px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.04rem; font-weight: 700; line-height: 1.2; }
+.mh-pause { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+
+.stage-wrap {
+  position: relative; width: 100%; max-width: 420px; aspect-ratio: 9 / 11; max-height: min(540px, calc(100dvh - 160px));
+  background: var(--field-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+#field { display: block; width: 100%; height: 100%; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.78); }
+
+.overlay-card {
+  width: min(100%, 280px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.overlay-kicker { margin: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.overlay-title { margin: 0; font-size: 1.35rem; font-weight: 800; }
+.overlay-sub, .key-hint-inline { margin: 0; font-size: 0.84rem; color: var(--soft); }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2.3rem; font-weight: 800; line-height: 1.05; }
+.target-outcome { margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 46px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.countdown-box { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 999px; background: var(--surface); border: 2px solid var(--accent); }
+.countdown-num { font-size: 2.3rem; font-weight: 800; color: var(--ink); line-height: 1; }
+
+.dpad { width: min(100%, 420px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pad-btn { min-height: 52px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.pad-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.seg-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; }
+.seg-btn { min-height: 44px; padding: 6px 8px; background: transparent; font-size: 0.9rem; font-weight: 600; border-radius: 8px; }
+.seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+.seed-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.82rem; color: var(--soft); }
+.seed-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--ink); }
+.challenge-banner { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg); border-left: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+
+.action-card { display: flex; flex-direction: column; gap: 8px; }
+.action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.history-head { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.recent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.recent-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; padding: 4px 0; border-top: 1px solid var(--line); }
+.recent-list li:first-child { border-top: 0; }
+.recent-tag { font-size: 0.72rem; color: var(--soft); text-transform: uppercase; }
+.recent-empty { margin: 4px 0 0; font-size: 0.82rem; color: var(--soft); }
+.desk-keys { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { max-width: 100%; max-height: min(45dvh, 376px); width: auto; }
+  .dpad { width: 100%; }
+  .telemetry-card, .desk-keys, #pauseBtn { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+  .action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-row { display: contents; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .history-card, .seed-row { display: none; }
+  .stage-wrap { position: relative; max-height: calc(100dvh - 108px); width: auto; }
+  .stage-overlay { inset: 0; padding: 6px; border-radius: 12px; }
+  .overlay-card { width: 100%; padding: 8px 10px; gap: 5px; }
+  .overlay-title { font-size: 1.05rem; }
+  .overlay-sub, .key-hint-inline { font-size: 0.74rem; }
+  .final-score { font-size: 1.5rem; }
+  .primary-btn, .secondary-btn { min-height: 44px; padding: 4px 8px; font-size: 0.84rem; }
+  .pad-btn { min-height: 44px; }
+  .side-panel { gap: 6px; }
+  .card { padding: 7px 10px; }
+  .stat-grid { gap: 6px; }
+  .stat-num { font-size: 1.2rem; }
+  .action-card { display: flex; flex-direction: column; gap: 6px; }
+  .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #pauseBtn { display: inline-flex; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">cross-beat</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Cross Beat</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Crossing field">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="score">Score</span>
+            <output id="mScoreVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="best">Best</span>
+            <output id="mBestVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="combo">Combo</span>
+            <output id="mComboVal" class="num" dir="ltr">×1</output>
+          </div>
+          <button id="mPauseBtn" type="button" class="mh-pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="field" width="360" height="440" role="img" aria-label="Cross Beat lane field"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay">
+            <div id="panelIdle" class="overlay-card">
+              <p class="overlay-kicker" id="idleModeTag" data-text="endless">Endless</p>
+              <h1 class="overlay-title" data-text="appTitle">Cross Beat</h1>
+              <p class="overlay-sub" data-text="tagline">Cross traffic and rivers. Chain fast hops.</p>
+              <button id="startBtn" type="button" class="primary-btn" data-text="start">Start</button>
+              <p class="key-hint-inline" data-text="hintStart">← ↑ ↓ → or Swipe / Tap Pad</p>
+            </div>
+
+            <div id="panelPaused" class="overlay-card" hidden>
+              <h2 class="overlay-title" data-text="paused">Paused</h2>
+              <div class="overlay-actions">
+                <button id="resumeBtn" type="button" class="primary-btn" data-text="resume">Resume</button>
+                <button id="overlayRestartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+              </div>
+            </div>
+
+            <div id="panelCountdown" class="countdown-box" hidden>
+              <output id="countdownVal" class="countdown-num" dir="ltr">3</output>
+            </div>
+
+            <div id="panelGameOver" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="gameOver">Run Ended</h2>
+              <output id="finalScoreVal" class="final-score num" dir="ltr">0</output>
+              <p id="targetOutcome" class="target-outcome" hidden></p>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpad" dir="ltr">
+          <button id="btnLeft" type="button" class="pad-btn" aria-label="Hop Left">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnUp" type="button" class="pad-btn pad-primary" aria-label="Hop Forward">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+          <button id="btnDown" type="button" class="pad-btn" aria-label="Hop Back">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button id="btnRight" type="button" class="pad-btn" aria-label="Hop Right">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Stats and controls">
+        <div class="card mode-card">
+          <div class="seg-group" role="group" aria-label="Game mode">
+            <button id="modeEndless" type="button" class="seg-btn active" aria-pressed="true" data-text="endless">Endless</button>
+            <button id="modeDaily" type="button" class="seg-btn" aria-pressed="false" data-text="daily">Daily</button>
+          </div>
+          <div class="seed-row">
+            <span class="seed-label" data-text="seed">Seed</span>
+            <code id="seedTag" class="num" dir="ltr">-</code>
+          </div>
+          <div id="challengeBanner" class="challenge-banner" hidden>
+            <span data-text="challengeTarget">Target</span>
+            <strong id="challengeTargetVal" class="num" dir="ltr">0</strong>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="score">Score</span>
+              <output id="scoreVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="rows">Rows</span>
+              <output id="rowsVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="combo">Combo</span>
+              <output id="comboVal" class="stat-num num" dir="ltr">×1</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="pauseBtn" type="button" class="secondary-btn" data-text="pause">Pause</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card history-card">
+          <div class="history-head"><span data-text="recentRuns">Recent Runs</span></div>
+          <ul id="recentList" class="recent-list"></ul>
+          <p id="recentEmpty" class="recent-empty" data-text="noRunsYet">Complete a run to log local history.</p>
+          <p class="desk-keys" data-text="deskKeys">← ↑ ↓ → / WASD Hop · Space Start · P Pause</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +408,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="ruleCross">Hop across moving traffic lanes and ride floating river rafts without falling into water or off screen.</li>
+        <li data-text="ruleCombo">Advance rapidly within 1.4 seconds to chain up to a ×5 score multiplier; don’t fall behind the scrolling edge.</li>
+        <li data-text="ruleDaily">Daily mode generates the exact same road and river sequence worldwide for head-to-head challenges.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1104,571 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "Cross Beat",
+    "endless": "Endless",
+    "daily": "Daily",
+    "seed": "Seed",
+    "challengeTarget": "Target",
+    "score": "Score",
+    "best": "Best",
+    "rows": "Rows",
+    "combo": "Combo",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "paused": "Paused",
+    "gameOver": "Run Ended",
+    "newBest": "New Best",
+    "playAgain": "Play Again",
+    "shareChallenge": "Share",
+    "recentRuns": "Recent Runs",
+    "noRunsYet": "Complete a run to log local history.",
+    "tagline": "Cross traffic and rivers. Chain fast hops.",
+    "hintStart": "← ↑ ↓ → or Swipe / Tap Pad",
+    "deskKeys": "← ↑ ↓ → / WASD Hop · Space Start · P Pause",
+    "targetBeaten": "Target beaten!",
+    "targetMissed": "Below target — try again",
+    "howToTitle": "How to play",
+    "ruleCross": "Hop across moving traffic lanes and ride floating river rafts without falling into water or off screen.",
+    "ruleCombo": "Advance rapidly within 1.4 seconds to chain up to a ×5 score multiplier; don’t fall behind the scrolling edge.",
+    "ruleDaily": "Daily mode generates the exact same road and river sequence worldwide for head-to-head challenges."
+  },
+  "zh-TW": {
+    "appTitle": "過街高手",
+    "endless": "無盡",
+    "daily": "每日挑戰",
+    "seed": "種子",
+    "challengeTarget": "挑戰目標",
+    "score": "分數",
+    "best": "最佳",
+    "rows": "行數",
+    "combo": "連跳",
+    "start": "開始",
+    "pause": "暫停",
+    "resume": "繼續",
+    "restart": "重來",
+    "paused": "已暫停",
+    "gameOver": "挑戰結束",
+    "newBest": "新紀錄",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享戰績",
+    "recentRuns": "最近紀錄",
+    "noRunsYet": "完成一局即可留下本機紀錄。",
+    "tagline": "穿越車流與浮台，連跳衝高倍率。",
+    "hintStart": "← ↑ ↓ → 或滑動／點擊方向鍵",
+    "deskKeys": "← ↑ ↓ → / WASD 跳躍 · 空白鍵 開始 · P 暫停",
+    "targetBeaten": "超越挑戰目標！",
+    "targetMissed": "尚未達標，再試一次",
+    "howToTitle": "玩法說明",
+    "ruleCross": "逐格穿越雙向車流並踩上漂浮木筏過河，避免被車撞到、落水或漂出畫面。",
+    "ruleCombo": "1.4 秒內連續向前推進可累積最高 ×5 連跳倍率，同時留意後方推進線。",
+    "ruleDaily": "每日挑戰全球同種子同車流與河道，分享分數與種子向朋友下戰帖。"
+  },
+  "zh-CN": {
+    "appTitle": "过街高手",
+    "endless": "无尽",
+    "daily": "每日挑战",
+    "seed": "种子",
+    "challengeTarget": "挑战目标",
+    "score": "分数",
+    "best": "最佳",
+    "rows": "行数",
+    "combo": "连跳",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "restart": "重来",
+    "paused": "已暂停",
+    "gameOver": "挑战结束",
+    "newBest": "新纪录",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享战绩",
+    "recentRuns": "最近记录",
+    "noRunsYet": "完成一局即可保存本地记录。",
+    "tagline": "穿越车流与浮台，连跳冲高倍率。",
+    "hintStart": "← ↑ ↓ → 或滑动／点击方向键",
+    "deskKeys": "← ↑ ↓ → / WASD 跳跃 · 空格 开始 · P 暂停",
+    "targetBeaten": "超越挑战目标！",
+    "targetMissed": "尚未达标，再试一次",
+    "howToTitle": "玩法说明",
+    "ruleCross": "逐格穿越双向车流并踩上漂浮木筏过河，避免被撞、落水或漂出画面。",
+    "ruleCombo": "1.4 秒内连续向前推进可累积最高 ×5 连跳倍率，同时留意后方推进线。",
+    "ruleDaily": "每日挑战全球同种子同路况，分享分数向好友下战书。"
+  },
+  "ja": {
+    "appTitle": "クロスビート",
+    "endless": "エンドレス",
+    "daily": "デイリー",
+    "seed": "シード",
+    "challengeTarget": "目標",
+    "score": "スコア",
+    "best": "ベスト",
+    "rows": "到達行",
+    "combo": "コンボ",
+    "start": "スタート",
+    "pause": "一時停止",
+    "resume": "再開",
+    "restart": "リスタート",
+    "paused": "一時停止中",
+    "gameOver": "終了",
+    "newBest": "新記録",
+    "playAgain": "もう一度",
+    "shareChallenge": "共有",
+    "recentRuns": "最近の記録",
+    "noRunsYet": "1プレイ完了すると履歴が残ります。",
+    "tagline": "車と川を越え、連続ジャンプで倍率アップ。",
+    "hintStart": "← ↑ ↓ → またはスワイプ／パッド",
+    "deskKeys": "← ↑ ↓ → / WASD ジャンプ · Space 開始 · P 一時停止",
+    "targetBeaten": "目標達成！",
+    "targetMissed": "目標未達 — 再挑戦",
+    "howToTitle": "遊び方",
+    "ruleCross": "行き交う車を避け、川のいかだに乗って画面外や水へ落ちずに進みます。",
+    "ruleCombo": "1.4秒以内に連続前進すると最大×5倍率。後方の押し出し線に注意。",
+    "ruleDaily": "デイリーは世界共通の車列と川配置でスコアを競えます。"
+  },
+  "ko": {
+    "appTitle": "크로스 비트",
+    "endless": "무한",
+    "daily": "데일리",
+    "seed": "시드",
+    "challengeTarget": "목표",
+    "score": "점수",
+    "best": "최고",
+    "rows": "줄 수",
+    "combo": "콤보",
+    "start": "시작",
+    "pause": "일시정지",
+    "resume": "계속",
+    "restart": "다시 시작",
+    "paused": "일시정지",
+    "gameOver": "종료",
+    "newBest": "신기록",
+    "playAgain": "다시 플레이",
+    "shareChallenge": "공유",
+    "recentRuns": "최근 기록",
+    "noRunsYet": "플레이를 마치면 기록이 저장됩니다.",
+    "tagline": "차량과 강을 건너며 연속 점프 콤보!",
+    "hintStart": "← ↑ ↓ → 또는 스와이프 / 방향 버튼",
+    "deskKeys": "← ↑ ↓ → / WASD 점프 · Space 시작 · P 일시정지",
+    "targetBeaten": "목표 돌파!",
+    "targetMissed": "목표 미달 — 다시 도전",
+    "howToTitle": "플레이 방법",
+    "ruleCross": "달리는 차를 피하고 강의 뗏목을 타며 물이나 화면 밖으로 떨어지지 않게 전진하세요.",
+    "ruleCombo": "1.4초 이내 연속 전진 시 최대 ×5 배율! 뒤따라오는 경계선을 조심하세요.",
+    "ruleDaily": "데일리 모드는 전 세계 동일한 도로와 강 패턴을 공유합니다."
+  },
+  "es": {
+    "appTitle": "Cross Beat",
+    "endless": "Infinito",
+    "daily": "Diario",
+    "seed": "Semilla",
+    "challengeTarget": "Meta",
+    "score": "Puntos",
+    "best": "Mejor",
+    "rows": "Filas",
+    "combo": "Combo",
+    "start": "Iniciar",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "restart": "Reiniciar",
+    "paused": "En pausa",
+    "gameOver": "Fin de partida",
+    "newBest": "Nuevo récord",
+    "playAgain": "Jugar de nuevo",
+    "shareChallenge": "Compartir",
+    "recentRuns": "Partidas recientes",
+    "noRunsYet": "Termina una partida para guardar historial.",
+    "tagline": "Cruza tráfico y ríos. Encadena saltos.",
+    "hintStart": "← ↑ ↓ → o desliza / toca",
+    "deskKeys": "← ↑ ↓ → / WASD Saltar · Espacio Iniciar · P Pausa",
+    "targetBeaten": "¡Meta superada!",
+    "targetMissed": "Por debajo — inténtalo otra vez",
+    "howToTitle": "Cómo jugar",
+    "ruleCross": "Salta entre coches y balsas flotantes sin caer al agua ni salir de la pantalla.",
+    "ruleCombo": "Avanza en menos de 1,4 s para subir el multiplicador hasta ×5.",
+    "ruleDaily": "El modo diario comparte exactamente el mismo recorrido global."
+  },
+  "pt": {
+    "appTitle": "Cross Beat",
+    "endless": "Infinito",
+    "daily": "Diário",
+    "seed": "Semente",
+    "challengeTarget": "Meta",
+    "score": "Pontos",
+    "best": "Melhor",
+    "rows": "Faixas",
+    "combo": "Combo",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "restart": "Reiniciar",
+    "paused": "Pausado",
+    "gameOver": "Fim de jogo",
+    "newBest": "Novo recorde",
+    "playAgain": "Jogar novamente",
+    "shareChallenge": "Compartilhar",
+    "recentRuns": "Partidas recentes",
+    "noRunsYet": "Conclua uma partida para registrar histórico.",
+    "tagline": "Atravesse tráfego e rios em ritmo rápido.",
+    "hintStart": "← ↑ ↓ → ou deslize / toque",
+    "deskKeys": "← ↑ ↓ → / WASD Pular · Espaço Iniciar · P Pausar",
+    "targetBeaten": "Meta batida!",
+    "targetMissed": "Abaixo da meta — tente de novo",
+    "howToTitle": "Como jogar",
+    "ruleCross": "Pule pelas faixas de carros e balsas no rio sem cair na água ou sair da tela.",
+    "ruleCombo": "Avance em até 1,4 s para acumular multiplicador até ×5.",
+    "ruleDaily": "O modo diário gera a mesma sequência mundial de ruas e rios."
+  },
+  "fr": {
+    "appTitle": "Cross Beat",
+    "endless": "Infini",
+    "daily": "Quotidien",
+    "seed": "Graine",
+    "challengeTarget": "Objectif",
+    "score": "Score",
+    "best": "Record",
+    "rows": "Voies",
+    "combo": "Combo",
+    "start": "Démarrer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer",
+    "paused": "En pause",
+    "gameOver": "Terminé",
+    "newBest": "Nouveau record",
+    "playAgain": "Rejouer",
+    "shareChallenge": "Partager",
+    "recentRuns": "Parties récentes",
+    "noRunsYet": "Terminez une partie pour voir l’historique.",
+    "tagline": "Traversez routes et rivières en rythme.",
+    "hintStart": "← ↑ ↓ → ou glissez / touchez",
+    "deskKeys": "← ↑ ↓ → / WASD Sauter · Espace Démarrer · P Pause",
+    "targetBeaten": "Objectif battu !",
+    "targetMissed": "Sous l’objectif — réessayez",
+    "howToTitle": "Règles du jeu",
+    "ruleCross": "Sautez entre les véhicules et sur les radeaux sans tomber à l’eau ni hors écran.",
+    "ruleCombo": "Avancez sous 1,4 s pour monter le multiplicateur jusqu’à ×5.",
+    "ruleDaily": "Le défi quotidien partage la même séquence mondiale."
+  },
+  "de": {
+    "appTitle": "Cross Beat",
+    "endless": "Endlos",
+    "daily": "Täglich",
+    "seed": "Seed",
+    "challengeTarget": "Ziel",
+    "score": "Punkte",
+    "best": "Rekord",
+    "rows": "Reihen",
+    "combo": "Kombo",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "restart": "Neustart",
+    "paused": "Pausiert",
+    "gameOver": "Ende",
+    "newBest": "Neuer Rekord",
+    "playAgain": "Nochmal",
+    "shareChallenge": "Teilen",
+    "recentRuns": "Letzte Läufe",
+    "noRunsYet": "Schließe einen Lauf für den Verlauf ab.",
+    "tagline": "Überquere Straßen und Flüsse im Takt.",
+    "hintStart": "← ↑ ↓ → oder Wischen / Tippen",
+    "deskKeys": "← ↑ ↓ → / WASD Springen · Leertaste Start · P Pause",
+    "targetBeaten": "Ziel geschlagen!",
+    "targetMissed": "Unter dem Ziel — nochmal",
+    "howToTitle": "Spielanleitung",
+    "ruleCross": "Springe über Fahrspuren und Flussflöße, ohne ins Wasser oder vom Rand zu fallen.",
+    "ruleCombo": "Schnelle Vorwärtssprünge binnen 1,4 s steigern den Multiplikator bis ×5.",
+    "ruleDaily": "Der Tagesmodus nutzt weltweit exakt dieselbe Streckenfolge."
+  },
+  "it": {
+    "appTitle": "Cross Beat",
+    "endless": "Infinito",
+    "daily": "Giornaliero",
+    "seed": "Seme",
+    "challengeTarget": "Obiettivo",
+    "score": "Punti",
+    "best": "Record",
+    "rows": "Corsie",
+    "combo": "Combo",
+    "start": "Avvia",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "restart": "Ricomincia",
+    "paused": "In pausa",
+    "gameOver": "Fine corsa",
+    "newBest": "Nuovo record",
+    "playAgain": "Rigioca",
+    "shareChallenge": "Condividi",
+    "recentRuns": "Corse recenti",
+    "noRunsYet": "Completa una partita per salvare lo storico.",
+    "tagline": "Attraversa traffico e fiumi. Concatena salti.",
+    "hintStart": "← ↑ ↓ → o scorri / tocca",
+    "deskKeys": "← ↑ ↓ → / WASD Salta · Spazio Avvia · P Pausa",
+    "targetBeaten": "Obiettivo superato!",
+    "targetMissed": "Sotto l’obiettivo — riprova",
+    "howToTitle": "Come giocare",
+    "ruleCross": "Salta tra le auto e sulle zattere del fiume senza cadere in acqua o fuori schermo.",
+    "ruleCombo": "Avanza entro 1,4 s per salire fino al moltiplicatore ×5.",
+    "ruleDaily": "La modalità giornaliera genera la stessa sequenza in tutto il mondo."
+  },
+  "ru": {
+    "appTitle": "Cross Beat",
+    "endless": "Бесконечно",
+    "daily": "Ежедневный",
+    "seed": "Сид",
+    "challengeTarget": "Цель",
+    "score": "Счёт",
+    "best": "Рекорд",
+    "rows": "Полосы",
+    "combo": "Комбо",
+    "start": "Старт",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "restart": "Заново",
+    "paused": "Пауза",
+    "gameOver": "Забег окончен",
+    "newBest": "Новый рекорд",
+    "playAgain": "Ещё раз",
+    "shareChallenge": "Поделиться",
+    "recentRuns": "Недавние забеги",
+    "noRunsYet": "Завершите забег для записи в историю.",
+    "tagline": "Пересекайте дороги и реки в быстром ритме.",
+    "hintStart": "← ↑ ↓ → или свайп / кнопки",
+    "deskKeys": "← ↑ ↓ → / WASD Прыжок · Пробел Старт · P Пауза",
+    "targetBeaten": "Цель побита!",
+    "targetMissed": "Ниже цели — попробуйте ещё",
+    "howToTitle": "Как играть",
+    "ruleCross": "Перепрыгивайте полосы машин и плывущие плоты, не падая в воду и за край экрана.",
+    "ruleCombo": "Быстрые прыжки вперёд за 1,4 с повышают множитель до ×5.",
+    "ruleDaily": "Ежедневный режим создаёт одинаковую трассу для всех игроков."
+  },
+  "tr": {
+    "appTitle": "Cross Beat",
+    "endless": "Sonsuz",
+    "daily": "Günlük",
+    "seed": "Tohum",
+    "challengeTarget": "Hedef",
+    "score": "Puan",
+    "best": "En İyi",
+    "rows": "Şerit",
+    "combo": "Kombo",
+    "start": "Başla",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "restart": "Yeniden",
+    "paused": "Duraklatıldı",
+    "gameOver": "Oyun Bitti",
+    "newBest": "Yeni Rekor",
+    "playAgain": "Tekrar Oyna",
+    "shareChallenge": "Paylaş",
+    "recentRuns": "Son Oyunlar",
+    "noRunsYet": "Geçmiş için bir tur tamamla.",
+    "tagline": "Trafiği ve nehirleri hızlı ritimle geç.",
+    "hintStart": "← ↑ ↓ → veya Kaydır / Dokun",
+    "deskKeys": "← ↑ ↓ → / WASD Zıpla · Boşluk Başla · P Duraklat",
+    "targetBeaten": "Hedef aşıldı!",
+    "targetMissed": "Hedefin altında — tekrar dene",
+    "howToTitle": "Nasıl oynanır",
+    "ruleCross": "Araçlardan kaçarak ilerle ve nehir sallarının üzerinde kalarak karşıya geç.",
+    "ruleCombo": "1,4 sn içinde peş peşe ilerleyerek ×5 çarpana ulaş.",
+    "ruleDaily": "Günlük mod tüm dünyada aynı yol ve nehir sırasını sunar."
+  },
+  "ar": {
+    "appTitle": "Cross Beat",
+    "endless": "لا نهائي",
+    "daily": "يومي",
+    "seed": "البذرة",
+    "challengeTarget": "الهدف",
+    "score": "النقاط",
+    "best": "الأفضل",
+    "rows": "المسارات",
+    "combo": "مضاعف",
+    "start": "ابدأ",
+    "pause": "إيقاف",
+    "resume": "متابعة",
+    "restart": "إعادة",
+    "paused": "متوقف",
+    "gameOver": "انتهت الجولة",
+    "newBest": "رقم جديد",
+    "playAgain": "العب مجددًا",
+    "shareChallenge": "مشاركة",
+    "recentRuns": "الجولات الأخيرة",
+    "noRunsYet": "أكمل جولة لحفظ السجل المحلي.",
+    "tagline": "اعبر الطرق والأنهار بإيقاع سريع.",
+    "hintStart": "← ↑ ↓ → أو اسحب / انقر",
+    "deskKeys": "الأسهم للقفز · مسافة للبدء · P إيقاف",
+    "targetBeaten": "تجاوزت الهدف!",
+    "targetMissed": "أقل من الهدف — حاول مجددًا",
+    "howToTitle": "طريقة اللعب",
+    "ruleCross": "اقفز عبر السيارات واركب الطوافات العائمة دون السقوط في الماء أو خارج الشاشة.",
+    "ruleCombo": "تقدم خلال 1.4 ثانية لمضاعفة النقاط حتى ×5.",
+    "ruleDaily": "الوضع اليومي يشارك نفس الطرق والأنهار عالميًا."
+  },
+  "hi": {
+    "appTitle": "Cross Beat",
+    "endless": "अनंत",
+    "daily": "दैनिक",
+    "seed": "सीड",
+    "challengeTarget": "लक्ष्य",
+    "score": "स्कोर",
+    "best": "सर्वश्रेष्ठ",
+    "rows": "पंक्तियाँ",
+    "combo": "कॉम्बो",
+    "start": "शुरू करें",
+    "pause": "रोकें",
+    "resume": "जारी रखें",
+    "restart": "फिर शुरू",
+    "paused": "रुका हुआ",
+    "gameOver": "खेल समाप्त",
+    "newBest": "नया रिकॉर्ड",
+    "playAgain": "फिर खेलें",
+    "shareChallenge": "साझा करें",
+    "recentRuns": "हाल के खेल",
+    "noRunsYet": "इतिहास देखने के लिए एक खेल पूरा करें।",
+    "tagline": "ट्रैफिक और नदियाँ पार करें, कॉम्बो बनाएँ।",
+    "hintStart": "← ↑ ↓ → या स्वाइप / टैप करें",
+    "deskKeys": "← ↑ ↓ → / WASD कूदें · Space शुरू · P रोकें",
+    "targetBeaten": "लक्ष्य पार!",
+    "targetMissed": "लक्ष्य से कम — फिर कोशिश करें",
+    "howToTitle": "कैसे खेलें",
+    "ruleCross": "चलती गाड़ियों से बचें और नदी के तैरते बेड़ों पर कूदते हुए आगे बढ़ें।",
+    "ruleCombo": "1.4 सेकंड में लगातार आगे बढ़कर ×5 कॉम्बो गुणक पाएँ।",
+    "ruleDaily": "दैनिक मोड में सभी को एक ही सड़क और नदी क्रम मिलता है।"
+  },
+  "bn": {
+    "appTitle": "Cross Beat",
+    "endless": "অসীম",
+    "daily": "দৈনিক",
+    "seed": "সিড",
+    "challengeTarget": "লক্ষ্য",
+    "score": "স্কোর",
+    "best": "সেরা",
+    "rows": "সারি",
+    "combo": "কম্বো",
+    "start": "শুরু",
+    "pause": "বিরতি",
+    "resume": "চালিয়ে যান",
+    "restart": "আবার শুরু",
+    "paused": "বিরতি",
+    "gameOver": "খেলা শেষ",
+    "newBest": "নতুন রেকর্ড",
+    "playAgain": "আবার খেলুন",
+    "shareChallenge": "শেয়ার",
+    "recentRuns": "সাম্প্রতিক খেলা",
+    "noRunsYet": "ইতিহাস দেখতে একটি খেলা সম্পন্ন করুন।",
+    "tagline": "রাস্তা ও নদী পেরিয়ে দ্রুত কম্বো গড়ুন।",
+    "hintStart": "← ↑ ↓ → অথবা সোয়াইপ / ট্যাপ",
+    "deskKeys": "← ↑ ↓ → / WASD লাফ · Space শুরু · P বিরতি",
+    "targetBeaten": "লক্ষ্য অতিক্রম!",
+    "targetMissed": "লক্ষ্যের নিচে — আবার চেষ্টা করুন",
+    "howToTitle": "খেলার নিয়ম",
+    "ruleCross": "গাড়ি এড়িয়ে এবং ভাসমান ভেলায় চড়ে পানিতে না পড়ে এগিয়ে যান।",
+    "ruleCombo": "১.৪ সেকেন্ডের মধ্যে দ্রুত এগোলে ×5 পর্যন্ত কম্বো গুণক পাবেন।",
+    "ruleDaily": "দৈনিক মোডে বিশ্বজুড়ে একই রাস্তা ও নদীর ক্রম থাকে।"
+  },
+  "id": {
+    "appTitle": "Cross Beat",
+    "endless": "Tanpa Batas",
+    "daily": "Harian",
+    "seed": "Benih",
+    "challengeTarget": "Target",
+    "score": "Skor",
+    "best": "Terbaik",
+    "rows": "Baris",
+    "combo": "Kombo",
+    "start": "Mulai",
+    "pause": "Jeda",
+    "resume": "Lanjut",
+    "restart": "Ulang",
+    "paused": "Dijeda",
+    "gameOver": "Permainan Selesai",
+    "newBest": "Rekor Baru",
+    "playAgain": "Main Lagi",
+    "shareChallenge": "Bagikan",
+    "recentRuns": "Riwayat Terbaru",
+    "noRunsYet": "Selesaikan satu sesi untuk mencatat riwayat.",
+    "tagline": "Seberangi lalu lintas dan sungai. Rangkai kombo.",
+    "hintStart": "← ↑ ↓ → atau Geser / Ketuk",
+    "deskKeys": "← ↑ ↓ → / WASD Lompat · Spasi Mulai · P Jeda",
+    "targetBeaten": "Target terlampaui!",
+    "targetMissed": "Di bawah target — coba lagi",
+    "howToTitle": "Cara bermain",
+    "ruleCross": "Lompati jalur kendaraan dan naiki rakit sungai tanpa jatuh ke air atau keluar layar.",
+    "ruleCombo": "Maju cepat dalam 1,4 detik untuk pengganda skor hingga ×5.",
+    "ruleDaily": "Mode harian menghasilkan urutan jalan dan sungai yang sama di seluruh dunia."
+  },
+  "vi": {
+    "appTitle": "Cross Beat",
+    "endless": "Vô tận",
+    "daily": "Hằng ngày",
+    "seed": "Hạt giống",
+    "challengeTarget": "Mục tiêu",
+    "score": "Điểm",
+    "best": "Tốt nhất",
+    "rows": "Làn",
+    "combo": "Combo",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "restart": "Chơi lại",
+    "paused": "Đã tạm dừng",
+    "gameOver": "Kết thúc",
+    "newBest": "Kỷ lục mới",
+    "playAgain": "Chơi lại",
+    "shareChallenge": "Chia sẻ",
+    "recentRuns": "Lượt gần đây",
+    "noRunsYet": "Hoàn thành một lượt để lưu lịch sử.",
+    "tagline": "Băng qua xe cộ và sông suối, nối chuỗi combo.",
+    "hintStart": "← ↑ ↓ → hoặc Vuốt / Chạm",
+    "deskKeys": "← ↑ ↓ → / WASD Nhảy · Space Bắt đầu · P Tạm dừng",
+    "targetBeaten": "Vượt mục tiêu!",
+    "targetMissed": "Chưa đạt mục tiêu — thử lại",
+    "howToTitle": "Cách chơi",
+    "ruleCross": "Nhảy qua làn xe và đứng lên bè trôi để sang sông mà không rơi xuống nước.",
+    "ruleCombo": "Tiến liên tục trong 1,4 giây để nhân điểm tối đa ×5.",
+    "ruleDaily": "Chế độ hằng ngày tạo cùng một chuỗi đường và sông toàn cầu."
+  },
+  "th": {
+    "appTitle": "Cross Beat",
+    "endless": "ไร้ขีดจำกัด",
+    "daily": "รายวัน",
+    "seed": "ซี้ด",
+    "challengeTarget": "เป้าหมาย",
+    "score": "คะแนน",
+    "best": "ดีที่สุด",
+    "rows": "แถว",
+    "combo": "คอมโบ",
+    "start": "เริ่ม",
+    "pause": "หยุดชั่วคราว",
+    "resume": "เล่นต่อ",
+    "restart": "เริ่มใหม่",
+    "paused": "หยุดชั่วคราว",
+    "gameOver": "จบเกม",
+    "newBest": "สถิติใหม่",
+    "playAgain": "เล่นอีกครั้ง",
+    "shareChallenge": "แชร์",
+    "recentRuns": "สถิติล่าสุด",
+    "noRunsYet": "เล่นจบหนึ่งรอบเพื่อบันทึกประวัติ",
+    "tagline": "ข้ามถนนและแม่น้ำ ต่อคอมโบกระโดดต่อเนื่อง",
+    "hintStart": "← ↑ ↓ → หรือปัด / แตะปุ่มทิศทาง",
+    "deskKeys": "← ↑ ↓ → / WASD กระโดด · Space เริ่ม · P หยุด",
+    "targetBeaten": "ทำลายเป้าหมายแล้ว!",
+    "targetMissed": "ยังไม่ถึงเป้าหมาย ลองอีกครั้ง",
+    "howToTitle": "วิธีเล่น",
+    "ruleCross": "กระโดดข้ามเลนรถและยืนบนแพลอยน้ำโดยไม่ตกน้ำหรือหลุดขอบจอ",
+    "ruleCombo": "กระโดดไปข้างหน้าภายใน 1.4 วินาทีเพื่อสะสมตัวคูณสูงสุด ×5",
+    "ruleDaily": "โหมดรายวันใช้ลำดับถนนและแม่น้ำเดียวกันทั่วโลก"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1690,669 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'cross-beat.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  const FIXED_DT = 1 / 60;
+  const COLS = 9;
+  const VISIBLE_ROWS = 11;
+  const CELL = 40;
+  const W = COLS * CELL; // 360
+  const H = VISIBLE_ROWS * CELL; // 440
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'cross-beat', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str ?? 'cross-beat');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function createRng(seedValue) {
+    let a = typeof seedValue === 'number' ? (seedValue >>> 0) || 1 : hashSeed(seedValue);
+    return function next() {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+
+  function todaySeed(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function makeLane(row, rng, prevType) {
+    if (row <= 1 || row % 5 === 0) {
+      return { row, type: 'safe', dir: 1, speed: 0, items: [] };
+    }
+    const diff = Math.min(1, row / 60);
+    const isRiver = prevType === 'river' ? rng() < 0.55 : rng() < 0.42;
+    const dir = (row % 2 === 0 ? 1 : -1) * (rng() < 0.25 ? -1 : 1);
+
+    if (isRiver) {
+      const speed = (38 + rng() * 36 + diff * 34) * dir;
+      const count = rng() < 0.5 ? 2 : 3;
+      const len = count === 2 ? 110 : 84;
+      const pad = 120;
+      const wrapSpan = W + pad * 2;
+      const span = wrapSpan / count;
+      const offset = rng() * span;
+      const items = [];
+      for (let i = 0; i < count; i++) {
+        items.push({ x: (offset + i * span) % wrapSpan - pad, w: len });
+      }
+      return { row, type: 'river', dir, speed, items };
+    }
+
+    const speed = (58 + rng() * 64 + diff * 68) * dir;
+    const count = rng() < 0.55 ? 2 : 3;
+    const len = rng() < 0.35 ? 64 : 44;
+    const pad = 80;
+    const wrapSpan = W + pad * 2;
+    const span = wrapSpan / count;
+    const offset = rng() * span;
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      items.push({ x: (offset + i * span) % wrapSpan - pad, w: len });
+    }
+    return { row, type: 'road', dir, speed, items };
+  }
+
+  function ensureLanes(state, upToRow) {
+    while (state.maxGenRow <= upToRow) {
+      const prev = state.lanes.get(state.maxGenRow - 1);
+      const lane = makeLane(state.maxGenRow, state._rng, prev ? prev.type : 'safe');
+      state.lanes.set(state.maxGenRow, lane);
+      state.maxGenRow += 1;
+    }
+  }
+
+  function createInitialState(options = {}) {
+    const mode = options.mode === 'daily' ? 'daily' : 'endless';
+    const seed = options.seed ? String(options.seed) : (mode === 'daily' ? todaySeed() : `X${Math.floor(Math.random() * 1e9).toString(36)}`);
+    const state = {
+      status: 'idle',
+      mode,
+      seed,
+      targetScore: Number(options.targetScore) > 0 ? Math.floor(Number(options.targetScore)) : 0,
+      px: 4.5 * CELL,
+      row: 1,
+      furthestRow: 1,
+      cameraRow: 0,
+      score: 0,
+      combo: 1,
+      comboTimer: 0,
+      idleTimer: 0,
+      countdown: 0,
+      shakeTimer: 0,
+      lanes: new Map(),
+      maxGenRow: 0,
+      events: [],
+      _rng: createRng(seed)
+    };
+    ensureLanes(state, VISIBLE_ROWS + 6);
+    return state;
+  }
+
+  function startRun(state, options = {}) {
+    const mode = options.mode || state.mode || 'endless';
+    const seed = options.seed
+      ? String(options.seed)
+      : (mode === 'daily' ? todaySeed() : `X${Math.floor(Math.random() * 1e9).toString(36)}`);
+    const next = createInitialState({
+      mode,
+      seed,
+      targetScore: options.targetScore !== undefined ? options.targetScore : state.targetScore
+    });
+    next.status = 'playing';
+    next.events.push({ type: 'start' });
+    return next;
+  }
+
+  function pauseGame(state) {
+    if (state.status !== 'playing') return false;
+    state.status = 'paused';
+    return true;
+  }
+
+  function resumeGame(state, withCountdown = true) {
+    if (state.status !== 'paused') return false;
+    if (withCountdown) {
+      state.status = 'countdown';
+      state.countdown = 1.35;
+      state.events.push({ type: 'countdown', beat: 3 });
+    } else {
+      state.status = 'playing';
+    }
+    return true;
+  }
+
+  function endRun(state, cause) {
+    state.status = 'gameover';
+    state.shakeTimer = 0.25;
+    state.events.push({ type: 'gameover', cause, score: state.score, row: state.furthestRow });
+  }
+
+  function hop(state, dir) {
+    if (state.status !== 'playing') return false;
+    let nx = state.px;
+    let nrow = state.row;
+    if (dir === 'up') nrow += 1;
+    else if (dir === 'down') nrow = Math.max(Math.floor(state.cameraRow), state.row - 1);
+    else if (dir === 'left') nx -= CELL;
+    else if (dir === 'right') nx += CELL;
+    else return false;
+
+    if (dir === 'left' || dir === 'right') {
+      if (nx < CELL * 0.4 || nx > W - CELL * 0.4) return false;
+    } else {
+      nx = Math.max(CELL * 0.5, Math.min(W - CELL * 0.5, nx));
+    }
+    if (nrow === state.row && nx === state.px) return false;
+
+    // Snap X gently to cell center when landing on non-river rows
+    const targetLane = state.lanes.get(nrow);
+    if (targetLane && targetLane.type !== 'river') {
+      const col = Math.max(0, Math.min(COLS - 1, Math.floor(nx / CELL)));
+      nx = (col + 0.5) * CELL;
+    }
+
+    state.px = nx;
+    state.row = nrow;
+    state.idleTimer = 0;
+
+    if (nrow > state.furthestRow) {
+      state.furthestRow = nrow;
+      if (state.comboTimer > 0) state.combo = Math.min(5, state.combo + 1);
+      else state.combo = 1;
+      state.comboTimer = 1.45;
+      state.score += 10 * state.combo;
+      ensureLanes(state, state.furthestRow + VISIBLE_ROWS + 6);
+      state.events.push({ type: state.combo >= 3 ? 'combo' : 'hop', combo: state.combo });
+    } else {
+      state.events.push({ type: 'hop', combo: 1 });
+    }
+
+    // Immediate collision check on landing
+    checkRowHazard(state);
+    return true;
+  }
+
+  function checkRowHazard(state) {
+    const lane = state.lanes.get(state.row);
+    if (!lane || lane.type === 'safe') return;
+    const half = 12;
+    if (lane.type === 'road') {
+      for (const car of lane.items) {
+        if (state.px + half > car.x + 3 && state.px - half < car.x + car.w - 3) {
+          endRun(state, 'crash');
+          return;
+        }
+      }
+    } else if (lane.type === 'river') {
+      let onLog = false;
+      for (const log of lane.items) {
+        if (state.px >= log.x - 4 && state.px <= log.x + log.w + 4) {
+          onLog = true;
+          break;
+        }
+      }
+      if (!onLog) endRun(state, 'splash');
+    }
+  }
+
+  function stepFixed(state, dt = FIXED_DT) {
+    state.events = [];
+    if (state.status === 'idle' || state.status === 'paused' || state.status === 'gameover') {
+      if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+      return state;
+    }
+
+    if (state.status === 'countdown') {
+      const prevBeat = Math.ceil(state.countdown / 0.45);
+      state.countdown = Math.max(0, state.countdown - dt);
+      const nextBeat = Math.ceil(state.countdown / 0.45);
+      if (state.countdown <= 0) state.status = 'playing';
+      else if (nextBeat < prevBeat) state.events.push({ type: 'countdown', beat: nextBeat });
+      return state;
+    }
+
+    if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+    if (state.comboTimer > 0) {
+      state.comboTimer = Math.max(0, state.comboTimer - dt);
+      if (state.comboTimer === 0) state.combo = 1;
+    }
+
+    // Smooth camera tracking + gentle forward pressure after row 3
+    const targetCam = Math.max(0, state.furthestRow - 2);
+    if (state.cameraRow < targetCam) {
+      state.cameraRow = Math.min(targetCam, state.cameraRow + (targetCam - state.cameraRow) * 7 * dt + 0.4 * dt);
+    }
+    if (state.furthestRow >= 3) {
+      state.cameraRow += (0.28 + Math.min(0.45, state.furthestRow * 0.005)) * dt;
+    }
+
+    // Clean old lanes far below camera
+    const minKeep = Math.floor(state.cameraRow) - 3;
+    for (const k of state.lanes.keys()) {
+      if (k < minKeep) state.lanes.delete(k);
+    }
+
+    // Move road & river objects with offscreen margin > max item width (no visible pop-in)
+    for (const lane of state.lanes.values()) {
+      if (lane.speed === 0) continue;
+      const pad = lane.type === 'river' ? 120 : 80;
+      const wrapSpan = W + pad * 2;
+      for (const item of lane.items) {
+        item.x += lane.speed * dt;
+        if (lane.speed > 0 && item.x > W + pad) item.x -= wrapSpan;
+        else if (lane.speed < 0 && item.x + item.w < -pad) item.x += wrapSpan;
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+
+    // Ride river log
+    const curLane = state.lanes.get(state.row);
+    if (curLane && curLane.type === 'river') {
+      state.px += curLane.speed * dt;
+      if (state.px < 6 || state.px > W - 6) {
+        endRun(state, 'splash');
+        return state;
+      }
+    }
+
+    // Check hazard & bottom edge
+    checkRowHazard(state);
+    if (state.status === 'gameover') return state;
+
+    if (state.row < state.cameraRow - 0.5) {
+      endRun(state, 'behind');
+    }
+
+    return state;
+  }
+
+  const api = {
+    FIXED_DT,
+    COLS,
+    VISIBLE_ROWS,
+    CELL,
+    W,
+    H,
+    hashSeed,
+    todaySeed,
+    createInitialState,
+    startRun,
+    pauseGame,
+    resumeGame,
+    hop,
+    stepFixed
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CrossBeatEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    if (!ctx && typeof AudioContext !== 'undefined') {
+      try { ctx = new AudioContext(); } catch { return null; }
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, dur, type = 'square', gainVal = 0.08, endFreq = null) {
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const api = {
+    setMuted(val) { muted = Boolean(val); },
+    hop() { tone(360, 0.055, 'triangle', 0.08, 520); },
+    combo(mult = 2) { tone(440 + mult * 70, 0.085, 'square', 0.075, 660 + mult * 80); },
+    crash() { tone(160, 0.24, 'sawtooth', 0.11, 48); },
+    splash() { tone(240, 0.22, 'triangle', 0.09, 95); },
+    countdown(beat) { tone(beat === 1 ? 880 : 520, 0.07, 'square', 0.06); },
+    release() {
+      if (!ctx) return;
       try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
+        if (typeof ctx.close === 'function') ctx.close().catch(() => {});
+        else if (typeof ctx.suspend === 'function') ctx.suspend().catch(() => {});
       } catch {}
+      ctx = null;
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => api.release());
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CrossBeatAudio = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.CrossBeatEngine;
+  const AudioFx = globalThis.CrossBeatAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'cross-beat.language',
+    theme: 'cross-beat.theme',
+    muted: 'cross-beat.muted',
+    bestEndless: 'cross-beat.best.endless',
+    bestDailyPrefix: 'cross-beat.best.daily.',
+    recent: 'cross-beat.recent'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  let theme = readStore(STORAGE.theme, 'geo') === 'lcd' ? 'lcd' : 'geo';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function getBest(mode, seed) {
+    const key = mode === 'daily' ? STORAGE.bestDailyPrefix + seed : STORAGE.bestEndless;
+    return parseInt(readStore(key, '0'), 10) || 0;
+  }
+  function saveBest(mode, seed, score) {
+    if (score > getBest(mode, seed)) {
+      const key = mode === 'daily' ? STORAGE.bestDailyPrefix + seed : STORAGE.bestEndless;
+      writeStore(key, score);
+      return true;
+    }
+    return false;
+  }
+  function getRecentRuns() {
+    try { const arr = JSON.parse(readStore(STORAGE.recent, '[]')); return Array.isArray(arr) ? arr.slice(0, 5) : []; } catch { return []; }
+  }
+  function logRun(entry) {
+    const list = getRecentRuns();
+    list.unshift(entry);
+    try { localStorage.setItem(STORAGE.recent, JSON.stringify(list.slice(0, 5))); } catch {}
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const rawMode = urlParams.get('mode');
+  const paramMode = rawMode === 'daily' ? 'daily' : (rawMode === 'endless' ? 'endless' : '');
+  const paramSeed = urlParams.get('seed') || '';
+  const paramTarget = Math.max(0, parseInt(urlParams.get('target') || '0', 10) || 0);
+  const initialMode = paramMode || (paramSeed ? 'daily' : 'endless');
+  const urlChallenge = { mode: initialMode, seed: paramSeed, target: paramTarget };
+
+  let state = Engine.createInitialState({
+    mode: initialMode,
+    seed: paramSeed || undefined,
+    targetScore: paramTarget
+  });
+  let isNewBest = false;
+
+  globalThis.webAppCanReload = () => state.status === 'idle' || state.status === 'gameover';
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  function renderRecentRuns() {
+    const { t } = currentT();
+    const listEl = el('recentList');
+    const emptyEl = el('recentEmpty');
+    const runs = getRecentRuns();
+    listEl.textContent = '';
+    emptyEl.hidden = runs.length > 0;
+    for (const r of runs) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.className = 'recent-tag';
+      left.textContent = r.mode === 'daily' ? t.daily : t.endless;
+      const right = document.createElement('strong');
+      right.className = 'num';
+      right.dir = 'ltr';
+      right.textContent = String(r.score);
+      li.append(left, right);
+      listEl.append(li);
+    }
+  }
+
+  function syncUI() {
+    const { t } = currentT();
+    const best = Math.max(state.score, getBest(state.mode, state.seed));
+
+    el('scoreVal').textContent = String(state.score);
+    el('bestVal').textContent = String(best);
+    el('rowsVal').textContent = String(Math.max(0, state.furthestRow - 1));
+    el('comboVal').textContent = `×${state.combo}`;
+
+    el('mScoreVal').textContent = String(state.score);
+    el('mBestVal').textContent = String(best);
+    el('mComboVal').textContent = `×${state.combo}`;
+
+    el('modeEndless').classList.toggle('active', state.mode === 'endless');
+    el('modeEndless').setAttribute('aria-pressed', String(state.mode === 'endless'));
+    el('modeDaily').classList.toggle('active', state.mode === 'daily');
+    el('modeDaily').setAttribute('aria-pressed', String(state.mode === 'daily'));
+    el('idleModeTag').textContent = state.mode === 'daily' ? `${t.daily} · ${state.seed}` : t.endless;
+    el('seedTag').textContent = state.seed;
+
+    const banner = el('challengeBanner');
+    if (state.targetScore > 0) {
+      banner.hidden = false;
+      el('challengeTargetVal').textContent = String(state.targetScore);
+    } else {
+      banner.hidden = true;
+    }
+
+    const pauseDisabled = state.status === 'idle' || state.status === 'gameover' || state.status === 'countdown';
+    el('pauseBtn').disabled = pauseDisabled;
+    el('pauseBtn').textContent = state.status === 'paused' ? t.resume : t.pause;
+    el('mPauseBtn').disabled = pauseDisabled;
+
+    el('stageOverlay').hidden = state.status === 'playing';
+    el('panelIdle').hidden = state.status !== 'idle';
+    el('panelPaused').hidden = state.status !== 'paused';
+    el('panelCountdown').hidden = state.status !== 'countdown';
+    el('panelGameOver').hidden = state.status !== 'gameover';
+
+    if (state.status === 'countdown') {
+      el('countdownVal').textContent = String(Math.max(1, Math.ceil(state.countdown / 0.45)));
+    }
+    if (state.status === 'gameover') {
+      el('newBestBadge').hidden = !isNewBest;
+      el('finalScoreVal').textContent = String(state.score);
+      const out = el('targetOutcome');
+      if (state.targetScore > 0) {
+        out.hidden = false;
+        out.textContent = state.score >= state.targetScore ? (t.targetBeaten || 'Target beaten!') : (t.targetMissed || 'Below target — try again');
+      } else {
+        out.hidden = true;
+      }
+    }
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'Cross Beat';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'cross-beat', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    renderRecentRuns();
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function handleStart(modeOverride = null) {
+    const mode = modeOverride || state.mode;
+    const useChallenge = mode === urlChallenge.mode && (urlChallenge.seed || urlChallenge.target > 0);
+    const seed = useChallenge && urlChallenge.seed
+      ? urlChallenge.seed
+      : (mode === 'daily' ? Engine.todaySeed() : undefined);
+    const targetScore = useChallenge ? urlChallenge.target : 0;
+    isNewBest = false;
+    state = Engine.startRun(state, { mode, seed, targetScore });
+    syncUI();
+  }
+
+  function handleModeSwitch(newMode) {
+    const useChallenge = newMode === urlChallenge.mode && (urlChallenge.seed || urlChallenge.target > 0);
+    const seed = useChallenge && urlChallenge.seed
+      ? urlChallenge.seed
+      : (newMode === 'daily' ? Engine.todaySeed() : undefined);
+    const targetScore = useChallenge ? urlChallenge.target : 0;
+    isNewBest = false;
+    state = Engine.createInitialState({ mode: newMode, seed, targetScore });
+    syncUI();
+  }
+
+  function handlePauseToggle() {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+    else if (state.status === 'paused') { Engine.resumeGame(state, true); AudioFx.countdown(3); syncUI(); }
+  }
+
+  function onGameOver(cause) {
+    if (cause === 'splash') AudioFx.splash();
+    else AudioFx.crash();
+    isNewBest = saveBest(state.mode, state.seed, state.score);
+    logRun({ mode: state.mode, score: state.score, seed: state.seed });
+    renderRecentRuns();
+    syncUI();
+  }
+
+  function doHop(dir) {
+    if (state.status === 'idle') {
+      handleStart();
+      if (dir !== 'up') return;
+    }
+    if (!Engine.hop(state, dir)) return;
+    for (const ev of state.events) {
+      if (ev.type === 'combo') AudioFx.combo(ev.combo);
+      else if (ev.type === 'hop') AudioFx.hop();
+      else if (ev.type === 'gameover') onGameOver(ev.cause);
+    }
+    syncUI();
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    const displayScore = state.score > 0 ? state.score : getBest(state.mode, state.seed);
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      const u = new URL(location.origin + location.pathname);
+      u.searchParams.set('mode', state.mode);
+      u.searchParams.set('seed', state.seed);
+      if (displayScore > 0) u.searchParams.set('target', String(displayScore));
+      url = u.toString();
+    }
+    const title = t.appTitle || 'Cross Beat';
+    const text = `${title} (${state.mode === 'daily' ? t.daily : t.endless}) — ${displayScore}`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +2365,175 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  el('help').onclick = () => { if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); } dialog.showModal(); };
+  el('themeToggle').onclick = () => { theme = theme === 'geo' ? 'lcd' : 'geo'; writeStore(STORAGE.theme, theme); applyTheme(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('startBtn').onclick = () => handleStart();
+  el('retryBtn').onclick = () => handleStart();
+  el('resumeBtn').onclick = () => handlePauseToggle();
+  el('overlayRestartBtn').onclick = () => handleStart();
+  el('pauseBtn').onclick = () => handlePauseToggle();
+  el('mPauseBtn').onclick = () => handlePauseToggle();
+  el('restartBtn').onclick = () => handleStart();
+  el('modeEndless').onclick = () => handleModeSwitch('endless');
+  el('modeDaily').onclick = () => handleModeSwitch('daily');
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  el('btnLeft').onclick = () => doHop('left');
+  el('btnUp').onclick = () => doHop('up');
+  el('btnDown').onclick = () => doHop('down');
+  el('btnRight').onclick = () => doHop('right');
+
+  const canvas = el('field');
+  let pStartX = null, pStartY = null;
+  canvas.addEventListener('pointerdown', e => { pStartX = e.clientX; pStartY = e.clientY; });
+  canvas.addEventListener('pointerup', e => {
+    if (pStartX === null || pStartY === null) return;
+    const dx = e.clientX - pStartX;
+    const dy = e.clientY - pStartY;
+    pStartX = null; pStartY = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) {
+      if (state.status === 'playing') doHop('up');
+      return;
+    }
+    if (Math.abs(dx) > Math.abs(dy)) doHop(dx > 0 ? 'right' : 'left');
+    else doHop(dy > 0 ? 'down' : 'up');
+  });
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); doHop('left'); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); doHop('right'); }
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); doHop('up'); }
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); doHop('down'); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      if (state.status === 'idle' || state.status === 'gameover') { e.preventDefault(); handleStart(); }
+    } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+      if (state.status === 'playing' || state.status === 'paused') { e.preventDefault(); handlePauseToggle(); }
+    } else if (e.key === 'm' || e.key === 'M') { el('muteBtn').click(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+  window.addEventListener('blur', () => {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+
+  const ctx = canvas.getContext('2d');
+  function getPalette() {
+    if (theme === 'lcd') {
+      return {
+        safe: '#b4c096', road: '#a5b287', river: '#8d9b72', line: '#43503d',
+        car: '#1e271b', raft: '#1e271b', raftInner: '#b4c096', hero: '#1e271b', heroEye: '#b4c096'
+      };
+    }
+    return {
+      safe: '#26332c', road: '#1c2023', river: '#22384c', line: 'rgba(245,243,236,0.16)',
+      car: '#d99b26', raft: '#49a078', raftInner: '#1c2023', hero: '#f5f3ec', heroEye: '#1c2023'
+    };
+  }
+
+  function render() {
+    const pal = getPalette();
+    ctx.save();
+    if (state.shakeTimer > 0) {
+      const m = (state.shakeTimer / 0.25) * 5;
+      ctx.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2);
+    }
+
+    const baseRow = Math.floor(state.cameraRow);
+    const frac = state.cameraRow - baseRow;
+
+    for (let i = -1; i <= Engine.VISIBLE_ROWS + 1; i++) {
+      const r = baseRow + i;
+      const lane = state.lanes.get(r);
+      const y = Engine.H - (i + 1 - frac) * Engine.CELL;
+      const type = lane ? lane.type : 'safe';
+
+      ctx.fillStyle = type === 'road' ? pal.road : (type === 'river' ? pal.river : pal.safe);
+      ctx.fillRect(0, y, Engine.W, Engine.CELL);
+
+      if (type === 'road') {
+        ctx.fillStyle = pal.line;
+        for (let dx = 10; dx < Engine.W; dx += 36) ctx.fillRect(dx, y + Engine.CELL - 2, 18, 2);
+      } else if (type === 'river') {
+        ctx.fillStyle = pal.line;
+        for (let dx = 14; dx < Engine.W; dx += 44) ctx.fillRect(dx, y + Engine.CELL / 2 - 1, 16, 2);
+      }
+
+      if (!lane) continue;
+      if (type === 'road') {
+        ctx.fillStyle = pal.car;
+        for (const car of lane.items) {
+          ctx.fillRect(car.x, y + 7, car.w, Engine.CELL - 14);
+          ctx.fillStyle = pal.raftInner;
+          const frontX = lane.speed > 0 ? car.x + car.w - 8 : car.x + 3;
+          ctx.fillRect(frontX, y + 11, 5, Engine.CELL - 22);
+          ctx.fillStyle = pal.car;
+        }
+      } else if (type === 'river') {
+        for (const raft of lane.items) {
+          ctx.fillStyle = pal.raft;
+          ctx.fillRect(raft.x, y + 6, raft.w, Engine.CELL - 12);
+          ctx.strokeStyle = pal.raftInner;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(raft.x + 4, y + 10, raft.w - 8, Engine.CELL - 20);
+        }
+      }
+    }
+
+    // Player geometric icon
+    const py = Engine.H - (state.row - state.cameraRow + 0.5) * Engine.CELL;
+    ctx.fillStyle = pal.hero;
+    ctx.beginPath();
+    ctx.arc(state.px, py, 13, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = pal.heroEye;
+    ctx.fillRect(state.px - 5, py - 5, 3, 4);
+    ctx.fillRect(state.px + 2, py - 5, 3, 4);
+    ctx.restore();
+  }
+
+  let lastTime = performance.now();
+  let accumulator = 0;
+  let lastUiSync = 0;
+
+  function frame(now) {
+    const rawDt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    accumulator += rawDt;
+
+    let changed = false;
+    while (accumulator >= Engine.FIXED_DT) {
+      const prevStatus = state.status;
+      Engine.stepFixed(state, Engine.FIXED_DT);
+      accumulator -= Engine.FIXED_DT;
+      for (const ev of state.events) {
+        if (ev.type === 'countdown') AudioFx.countdown(ev.beat);
+        else if (ev.type === 'gameover') { onGameOver(ev.cause); changed = true; }
+      }
+      if (state.status !== prevStatus) changed = true;
+    }
+
+    render();
+    if (changed || (state.status === 'playing' && now - lastUiSync >= 90) || state.status === 'countdown') {
+      syncUI();
+      lastUiSync = now;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
