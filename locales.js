@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -681,7 +699,8 @@ const gameMessages = {
     "howToTitle": "How to play",
     "ruleCross": "Hop across moving traffic lanes and ride floating river rafts without falling into water or off screen.",
     "ruleCombo": "Advance rapidly within 1.4 seconds to chain up to a ×5 score multiplier; don’t fall behind the scrolling edge.",
-    "ruleDaily": "Daily mode generates the exact same road and river sequence worldwide for head-to-head challenges."
+    "ruleDaily": "Daily mode generates the exact same road and river sequence worldwide for head-to-head challenges.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "過街高手",
@@ -712,7 +731,8 @@ const gameMessages = {
     "howToTitle": "玩法說明",
     "ruleCross": "逐格穿越雙向車流並踩上漂浮木筏過河，避免被車撞到、落水或漂出畫面。",
     "ruleCombo": "1.4 秒內連續向前推進可累積最高 ×5 連跳倍率，同時留意後方推進線。",
-    "ruleDaily": "每日挑戰全球同種子同車流與河道，分享分數與種子向朋友下戰帖。"
+    "ruleDaily": "每日挑戰全球同種子同車流與河道，分享分數與種子向朋友下戰帖。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "过街高手",
@@ -743,7 +763,8 @@ const gameMessages = {
     "howToTitle": "玩法说明",
     "ruleCross": "逐格穿越双向车流并踩上漂浮木筏过河，避免被撞、落水或漂出画面。",
     "ruleCombo": "1.4 秒内连续向前推进可累积最高 ×5 连跳倍率，同时留意后方推进线。",
-    "ruleDaily": "每日挑战全球同种子同路况，分享分数向好友下战书。"
+    "ruleDaily": "每日挑战全球同种子同路况，分享分数向好友下战书。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "クロスビート",
@@ -774,7 +795,8 @@ const gameMessages = {
     "howToTitle": "遊び方",
     "ruleCross": "行き交う車を避け、川のいかだに乗って画面外や水へ落ちずに進みます。",
     "ruleCombo": "1.4秒以内に連続前進すると最大×5倍率。後方の押し出し線に注意。",
-    "ruleDaily": "デイリーは世界共通の車列と川配置でスコアを競えます。"
+    "ruleDaily": "デイリーは世界共通の車列と川配置でスコアを競えます。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "크로스 비트",
@@ -805,7 +827,8 @@ const gameMessages = {
     "howToTitle": "플레이 방법",
     "ruleCross": "달리는 차를 피하고 강의 뗏목을 타며 물이나 화면 밖으로 떨어지지 않게 전진하세요.",
     "ruleCombo": "1.4초 이내 연속 전진 시 최대 ×5 배율! 뒤따라오는 경계선을 조심하세요.",
-    "ruleDaily": "데일리 모드는 전 세계 동일한 도로와 강 패턴을 공유합니다."
+    "ruleDaily": "데일리 모드는 전 세계 동일한 도로와 강 패턴을 공유합니다.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "Cross Beat",
@@ -836,7 +859,8 @@ const gameMessages = {
     "howToTitle": "Cómo jugar",
     "ruleCross": "Salta entre coches y balsas flotantes sin caer al agua ni salir de la pantalla.",
     "ruleCombo": "Avanza en menos de 1,4 s para subir el multiplicador hasta ×5.",
-    "ruleDaily": "El modo diario comparte exactamente el mismo recorrido global."
+    "ruleDaily": "El modo diario comparte exactamente el mismo recorrido global.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "Cross Beat",
@@ -867,7 +891,8 @@ const gameMessages = {
     "howToTitle": "Como jogar",
     "ruleCross": "Pule pelas faixas de carros e balsas no rio sem cair na água ou sair da tela.",
     "ruleCombo": "Avance em até 1,4 s para acumular multiplicador até ×5.",
-    "ruleDaily": "O modo diário gera a mesma sequência mundial de ruas e rios."
+    "ruleDaily": "O modo diário gera a mesma sequência mundial de ruas e rios.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "Cross Beat",
@@ -898,7 +923,8 @@ const gameMessages = {
     "howToTitle": "Règles du jeu",
     "ruleCross": "Sautez entre les véhicules et sur les radeaux sans tomber à l’eau ni hors écran.",
     "ruleCombo": "Avancez sous 1,4 s pour monter le multiplicateur jusqu’à ×5.",
-    "ruleDaily": "Le défi quotidien partage la même séquence mondiale."
+    "ruleDaily": "Le défi quotidien partage la même séquence mondiale.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "Cross Beat",
@@ -929,7 +955,8 @@ const gameMessages = {
     "howToTitle": "Spielanleitung",
     "ruleCross": "Springe über Fahrspuren und Flussflöße, ohne ins Wasser oder vom Rand zu fallen.",
     "ruleCombo": "Schnelle Vorwärtssprünge binnen 1,4 s steigern den Multiplikator bis ×5.",
-    "ruleDaily": "Der Tagesmodus nutzt weltweit exakt dieselbe Streckenfolge."
+    "ruleDaily": "Der Tagesmodus nutzt weltweit exakt dieselbe Streckenfolge.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "Cross Beat",
@@ -960,7 +987,8 @@ const gameMessages = {
     "howToTitle": "Come giocare",
     "ruleCross": "Salta tra le auto e sulle zattere del fiume senza cadere in acqua o fuori schermo.",
     "ruleCombo": "Avanza entro 1,4 s per salire fino al moltiplicatore ×5.",
-    "ruleDaily": "La modalità giornaliera genera la stessa sequenza in tutto il mondo."
+    "ruleDaily": "La modalità giornaliera genera la stessa sequenza in tutto il mondo.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "Cross Beat",
@@ -991,7 +1019,8 @@ const gameMessages = {
     "howToTitle": "Как играть",
     "ruleCross": "Перепрыгивайте полосы машин и плывущие плоты, не падая в воду и за край экрана.",
     "ruleCombo": "Быстрые прыжки вперёд за 1,4 с повышают множитель до ×5.",
-    "ruleDaily": "Ежедневный режим создаёт одинаковую трассу для всех игроков."
+    "ruleDaily": "Ежедневный режим создаёт одинаковую трассу для всех игроков.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "Cross Beat",
@@ -1022,7 +1051,8 @@ const gameMessages = {
     "howToTitle": "Nasıl oynanır",
     "ruleCross": "Araçlardan kaçarak ilerle ve nehir sallarının üzerinde kalarak karşıya geç.",
     "ruleCombo": "1,4 sn içinde peş peşe ilerleyerek ×5 çarpana ulaş.",
-    "ruleDaily": "Günlük mod tüm dünyada aynı yol ve nehir sırasını sunar."
+    "ruleDaily": "Günlük mod tüm dünyada aynı yol ve nehir sırasını sunar.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "Cross Beat",
@@ -1053,7 +1083,8 @@ const gameMessages = {
     "howToTitle": "طريقة اللعب",
     "ruleCross": "اقفز عبر السيارات واركب الطوافات العائمة دون السقوط في الماء أو خارج الشاشة.",
     "ruleCombo": "تقدم خلال 1.4 ثانية لمضاعفة النقاط حتى ×5.",
-    "ruleDaily": "الوضع اليومي يشارك نفس الطرق والأنهار عالميًا."
+    "ruleDaily": "الوضع اليومي يشارك نفس الطرق والأنهار عالميًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "Cross Beat",
@@ -1084,7 +1115,8 @@ const gameMessages = {
     "howToTitle": "कैसे खेलें",
     "ruleCross": "चलती गाड़ियों से बचें और नदी के तैरते बेड़ों पर कूदते हुए आगे बढ़ें।",
     "ruleCombo": "1.4 सेकंड में लगातार आगे बढ़कर ×5 कॉम्बो गुणक पाएँ।",
-    "ruleDaily": "दैनिक मोड में सभी को एक ही सड़क और नदी क्रम मिलता है।"
+    "ruleDaily": "दैनिक मोड में सभी को एक ही सड़क और नदी क्रम मिलता है।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "Cross Beat",
@@ -1115,7 +1147,8 @@ const gameMessages = {
     "howToTitle": "খেলার নিয়ম",
     "ruleCross": "গাড়ি এড়িয়ে এবং ভাসমান ভেলায় চড়ে পানিতে না পড়ে এগিয়ে যান।",
     "ruleCombo": "১.৪ সেকেন্ডের মধ্যে দ্রুত এগোলে ×5 পর্যন্ত কম্বো গুণক পাবেন।",
-    "ruleDaily": "দৈনিক মোডে বিশ্বজুড়ে একই রাস্তা ও নদীর ক্রম থাকে।"
+    "ruleDaily": "দৈনিক মোডে বিশ্বজুড়ে একই রাস্তা ও নদীর ক্রম থাকে।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "Cross Beat",
@@ -1146,7 +1179,8 @@ const gameMessages = {
     "howToTitle": "Cara bermain",
     "ruleCross": "Lompati jalur kendaraan dan naiki rakit sungai tanpa jatuh ke air atau keluar layar.",
     "ruleCombo": "Maju cepat dalam 1,4 detik untuk pengganda skor hingga ×5.",
-    "ruleDaily": "Mode harian menghasilkan urutan jalan dan sungai yang sama di seluruh dunia."
+    "ruleDaily": "Mode harian menghasilkan urutan jalan dan sungai yang sama di seluruh dunia.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "Cross Beat",
@@ -1177,7 +1211,8 @@ const gameMessages = {
     "howToTitle": "Cách chơi",
     "ruleCross": "Nhảy qua làn xe và đứng lên bè trôi để sang sông mà không rơi xuống nước.",
     "ruleCombo": "Tiến liên tục trong 1,4 giây để nhân điểm tối đa ×5.",
-    "ruleDaily": "Chế độ hằng ngày tạo cùng một chuỗi đường và sông toàn cầu."
+    "ruleDaily": "Chế độ hằng ngày tạo cùng một chuỗi đường và sông toàn cầu.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "Cross Beat",
@@ -1208,7 +1243,8 @@ const gameMessages = {
     "howToTitle": "วิธีเล่น",
     "ruleCross": "กระโดดข้ามเลนรถและยืนบนแพลอยน้ำโดยไม่ตกน้ำหรือหลุดขอบจอ",
     "ruleCombo": "กระโดดไปข้างหน้าภายใน 1.4 วินาทีเพื่อสะสมตัวคูณสูงสุด ×5",
-    "ruleDaily": "โหมดรายวันใช้ลำดับถนนและแม่น้ำเดียวกันทั่วโลก"
+    "ruleDaily": "โหมดรายวันใช้ลำดับถนนและแม่น้ำเดียวกันทั่วโลก",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
